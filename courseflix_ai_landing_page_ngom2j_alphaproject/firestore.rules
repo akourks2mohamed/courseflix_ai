@@ -1,0 +1,34 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- Public Content Rules ---
+    // These collections need to be readable by anyone visiting your website,
+    // but only writable by authenticated admins in the dashboard.
+
+    // Website settings (site name, hero text, etc.)
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Course listings
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Advertisements (if you plan to display them publicly)
+    match /advertisements/{adId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // CPA Links (if you plan to display them publicly)
+    match /cpaLinks/{linkId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}
